@@ -1,0 +1,145 @@
+PASS | launch: version 0.9.0 | 0.9.0
+PASS | launch: Active mode off
+PASS | launch: not scanning, empty list
+PASS | Start button present
+PASS | scanning after Start
+PASS | rows after 12 s | {'dev': 78, 'bt': 39, 'wifi': 33, 'tags': 6, 'known': 0}
+PASS | counts add up | {'dev': 78, 'bt': 39, 'wifi': 33, 'tags': 6, 'known': 0}
+PASS | every row has a name, a sane signal and a well-formed address | []
+PASS | rows sorted strongest first
+PASS | flags match counts | {'T': 6, 'B': 39, 'W': 33}
+PASS | phone's own addresses are not listed | 3 own addresses checked
+PASS | every row opens a detail screen with address, source and time in view | gone=0 incomplete=0 {'Wi-Fi (access point)': 33, 'Bluetooth LE': 45}
+NOTE | radar buttons | ['||Find', 'stat on|all|79 Devices', 'stat t|T|6 Tags', 'stat b|B|40 Bluetooth', 'stat w|W|33 Wi-Fi', 'row||^o.0^ 8E:AA:1E · Netgear AP · ', 'row||^o.0^ 8E:AA:21 · Netgear AP · ', 'row||^o.0^ FB:3B:5E · Netgear AP · ']
+PASS | chooser opens
+NOTE | adapter status | {"scanning": false, "scanned": true, "rooted": true, "running": false, "error": "", "adapters": [{"name": "wlan0", "driver": "cnss_pci", "usb": false, "product": "", "builtin": true, "on": false}, {"name": "wlan1", "driver": "rtl88XXau", "usb": true, "product": "Realtek RTL8812AU (ALFA AWUS036ACH)", "builtin": false, "on": false}], "nodriver": [], "driverNote": ""}
+NOTE | chooser text | Choose Wi-Fi radios /  / Tap a radio to start, tap again to stop. This phone’s Wi-Fi goes off while it listens; a USB adapter leaves it on. /  / INT / This phone’s Wi-Fi / wlan0 · driver cnss_pci · Wi-Fi goes off while listening / EXT / Realtek RTL8812AU (ALFA AWUS036ACH) / wlan1 · driver rtl88XXau · external / Look again / Close
+PASS | tile T: list shows only that kind | shown 8, wrong kind 0
+PASS | tile B: list shows only that kind | shown 47, wrong kind 0
+PASS | tile W: list shows only that kind | shown 44, wrong kind 0
+PASS | tapping a tile again shows everything | 99 of 99
+NOTE | chooser buttons | ['{"adapter":"wlan0","on":"0"}INT This phone’s Wi-Fi wlan0 · driver cn', '{"adapter":"wlan1","on":"0"}EXT Realtek RTL8812AU (ALFA AWUS036ACH) ', '{"act":"caprescan"}Look again', '{"act":"close"}Close']
+PASS | tap EXT adapter
+PASS | ALFA listening | {"scanning": false, "scanned": true, "rooted": true, "running": true, "error": "", "adapters": [{"name": "wlan0", "driver": "cnss_pci", "usb": false, "product": "", "builtin": true, "on": false}, {"na
+PASS | ALFA in monitor mode | 803
+PASS | phone's own Wi-Fi stays connected
+PASS | state says capture on | wlan1 (rtl88XXau) · 9033 frames
+PASS | Wi-Fi devices (not access points) appear | 49
+PASS | type signatures present | signature 12, maker-from-probe 0, chip 3, generation 8, on an AP 37, private 7 of 49
+NOTE | example capability | Wi-Fi 5, 2 streams / chip - / maker -
+PASS | private-address device labelled by probe maker in the list | 0 such devices: 
+PASS | band shown for Wi-Fi devices | 49/49
+PASS | own Wi-Fi addresses not listed as devices
+PASS | device screen opens with Find (passive) text
+PASS | signatures well-formed | 12 checked; []
+NOTE | example signature | probe:0,1,50,221(0050f2,8),3,127,221(0050f2,4),221(506f9a,9),45,191,221(0050f2,8),htcap:01ef,htagg:1f,htmcs:0000ffff,vhtcap:338101b2,vhtrxmcs:030cfffa,vhttxmcs:030cfffa,extcap:040000000100004080,wps:_
+PASS | adapter stays on the device's channel while its screen is open | wlan1 (rtl88XXau) · 40743 frames · staying on channel 157 ; device band 5 GHz (5785 MHz)
+PASS | signal history collected on the device screen | 10
+PASS | frame counter keeps rising | 54881 -> 74501
+PASS | driver removed (as after a restart)
+PASS | driver loaded again from the store by Look again | Driver 88XXau loaded again from the app's store.
+PASS | store is root-only | -rw------- 1 root root 5584904 2026-12-31 22:31 88XXau.ko 700 
+PASS | ALFA listening again after reload
+PASS | tapping outside closes the device screen | ''
+PASS | adapter resumes hopping after the screen closes | 33102 frames | 33102 frames | 34117 frames | 34117 frames
+PASS | New session clears the snapshot list | 0
+PASS | label sheet offers labels | ['Home=Home', 'Work=Work', 'Car=Car', 'Transit=Transit', 'Shop=Shop', 'Outdoors=Outdoors', '=Save without a label']
+PASS | snapshot 1 saved | [{'n': 1, 'time': '23:49', 'label': 'Work', 'count': 174}]
+PASS | list cleared after snapshot | 172 -> 47
+PASS | snapshot file count matches | file 174, listed 174, on screen 172
+PASS | every record has 16 fields | 0
+NOTE | snapshot 1 records | {'WIFI': 129, 'BLE': 45}
+PASS | record fields sane
+PASS | own addresses not in the snapshot
+PASS | Wi-Fi devices recorded with fingerprints | 38 devices, 13 with fingerprint, 5 with network names, 1 private with maker
+NOTE | labels.txt | 1|23:49|Work|174
+PASS | three snapshots listed | [(1, 'Work', 174), (2, 'Kitchen   test', 195), (3, '', 179)]
+PASS | label characters cleaned | Kitchen   test
+PASS | Compare runs | {"ok": true, "snapshots": 3, "known": 0, "separated": 1, "tagPeak": 9, "trackers": [{"seen": 2, "of": 3, "label": "Apple AirTag", "os": "tag", "radio": "BLE", "mac": "(address removed)", "dwell": 57, "sessions": 1, "ap": false, "tracker": "AirTag [separated]", "kind": "", "sep": true, "tracked": fal
+PASS | Report screen shows results | 3 / snapshots compared / 162 / recurring devices / 9 / recurring tag addresses / 1 / of them separated / At most 9 tags in view at once /  / A tag changes address about every 15 minutes near its owner, so one tag can appear as several addresses. This number is
+NOTE | session files | history_counted.txt / identities_235102.csv / identities_235102.txt / identities_235105.csv / identities_235105.txt / labels.txt / snap_01.raw / snap_02.raw / snap_03.raw / 
+PASS | report text file written | === SlipperyPickle (Android) identity correlation === / Date      : Thu Dec 31 23:51:05 GMT-07:00 2026 / Snapshots : 3   Threshold: 2 /    #1  23:49  Work      174 devices /    #2  23:50  Kitchen   test 195 devices /    #3  23:51  -         179 devices /  / -- Tracker tags seen in >= 2 snapshots -- / 9 tag addresses recurred. Ta
+PASS | report CSV written with a header | kind,seen,snapshots,label,os,radio,mac,dwell_s,sessions / tracker,2,3,"Apple AirTag (separated)",,BLE,(address removed),57, / tracker,3,3,"Samsung SmartTag",,BLE,(address removed),105, / 173 / 
+NOTE | report sections | trackers=9, recurring=162
+PASS | Mark as known adds to the known list | 0 -> 2
+PASS | known device hidden from the list | {'dev': 188, 'bt': 40, 'wifi': 142, 'tags': 6, 'known': 1}
+PASS | Hide-known switch off shows it again | False
+PASS | its screen says Known
+PASS | Learn hides everything in view except tags | known 323, rows 191 -> 9, tags still shown 7
+PASS | tags are never learned | 7
+NOTE | known.txt | B:Apple:s8ce8677c0e606754c / B:Apple:s9014188f9fa4929dc / B:Apple:s9bb04afd91df522cc / 323 / 
+PASS | clearing asks first | Clear the known-devices list? /  / Every device you learned or marked will show up again. /  / Clear known list / Cancel
+PASS | known list cleared | 0
+PASS | Pause stops scanning | False
+PASS | Pause stops the ALFA
+PASS | Resume restarts scanning and the ALFA | wlan1 (rtl88XXau) · 681 frames
+PASS | demo data on: only documentation addresses | 16 rows
+PASS | demo: real radio stopped
+PASS | demo: Active mode refused
+PASS | demo off: real scan and ALFA resume, no demo rows | 211 rows; wlan1 (rtl88XXau) · 853 frames
+PASS | auto-snapshot choices are off/10/30/60 | ['0', '10', '30', '60']
+PASS | auto-snapshot set to 10 min
+NOTE | history.txt | 232 / B:Apple:s8ce8677c0e606754c	1798768008	1798786289	4 / B:Apple:s9014188f9fa4929dc	1798786262	1798786289	1 / 
+PASS | after a restart: session and its snapshots are kept | 3 of 3
+PASS | after a restart: auto-snapshot setting kept | 10
+PASS | after a restart: Active mode off
+NOTE | after a restart: scanning | scanning=False capture=''
+PASS | scan starts again after restart | 73 rows, capture ''
+PASS | ALFA listening after restart | wlan1 (rtl88XXau) · listening on wlan1, 21 channels
+PASS | Active off: a tool call does nothing | {"busy": false, "done": false, "ok": false, "kind": "", "mac": "", "label": "", "phase": "", "message": "", "lines": []}
+PASS | Active off: Classic search refused | ''
+PASS | Active off: device screen offers no active buttons | s known (hide) Active mode is off. Probe connects to the device; switch Active mode on under More to use them.
+PASS | switching on asks once, with the detectability warning | Switch Active mode on? /  / Ring, Read info, Probe, Read services and Measure distance will be offered on each device’s screen, and a Bluetooth Classic search under More. Nothing is sent until you tap one of them; after that they run straight away, with no further warning. /  / Detectable. Your phone transmits to do this. The de
+PASS | not on until confirmed
+PASS | Active mode on after confirming
+PASS | More shows Wi-Fi distance and Classic search once on
+PASS | Probe finishes on 'Nest device A' within 30 s | 2 s, ok=True, Name=Nest device A; Manufacturer=?; Model=?; Firmware=?; Appearance=Not set (0x0000); Services=1800 1801 feaf
+PASS |   what was read is kept on the device screen | Services (read from device), Appearance (read from device), Service fingerprint, Layout fingerprint, What a fingerprint tells -> Usually this one device (stable address)
+PASS | Probe finishes on 'Nest device B' within 30 s | 2 s, ok=True, Name=Nest device B; Manufacturer=?; Model=?; Firmware=?; Appearance=Not set (0x0000); Services=1800 1801 feaf
+PASS |   what was read is kept on the device screen | Services (read from device), Appearance (read from device), Service fingerprint, Layout fingerprint, What a fingerprint tells -> Usually this one device (stable address)
+PASS | Probe finishes on 'Bluetooth device' within 30 s | 1 s, ok=True, Name=Android-9564; Manufacturer=?; Model=?; Firmware=?; Appearance=Not set (0x0000); Services=1801 1800 fef3 fcf1
+PASS |   what was read is kept on the device screen | Services (read from device), Appearance (read from device), Service fingerprint, Layout fingerprint, What a fingerprint tells -> The type of device only: many devices of one model share it
+PASS | probes.txt grew by one line per successful probe | 1 -> 4, 3 ok
+PASS | new probes.txt lines have 14 fields | 1798786437|(address removed)||||1800 1801 fcf1 fef3|S1AB5A2A7A260|L7B4D60CCB704||||||Not set (0x0000)
+NOTE | tools offered on Samsung SmartTag | ['ring', 'info']
+PASS | Read info finishes on Samsung SmartTag | 2 s, ok=True, Name=(tag name); Manufacturer=?; Model=?; Firmware=?; Services=1800 1801 eedd5e73-6aa8-4673-8219-398a489da87c fd5a a0e78d39 | A non-owner cannot read the serial number: the tag only gives it after its button is held, and then encrypted.
+PASS | Ring gives a clear outcome on Samsung SmartTag | 1 s, ok=False,  | Ringing isn't available for 'Samsung SmartTag'. Tile, Chipolo and Samsung SmartTag expose no non-owner sound s
+NOTE | tools offered on Apple AirTag | ['ring', 'info']
+PASS | Read info finishes on Apple AirTag | 5 s, ok=True, Name=?; Manufacturer=?; Model=?; Firmware=?; Services=1800 1801 7dfc8000-7d1c-4951-86aa-8d9728f8d66c 7dfc7000-7d1c | A non-owner cannot read the serial number: the tag only gives it after its button is held, and then encrypted.
+PASS | Ring gives a clear outcome on Apple AirTag | 15 s, ok=False,  | Could not ring it. Tags accept this only while away from their owner; it may be near its owner, out of range, 
+PASS | a second tool cannot start while one runs | (address removed)
+PASS | Probe on an address not in view fails cleanly | This device has not been heard by the current scan. Start scanning and wait for it to appe
+PASS | Probe result sheet shows the outcome and what was read | Probe /  / Nest device B · (address removed) /  / Done / Name / Nest device B / Manufacturer / ? / Model / ? / Firmware / ? / Appearance / Not set (0x0000) / Services / 1800 1801 feaf / Close
+PASS | Classic search button present
+NOTE | while searching | 'Searching… 1 found' / button: None
+NOTE | after search | ''
+PASS | Classic search finds devices | a laptop [Apple device · Classic · Computer] -50
+PASS | Classic rows carry class and a factory address type
+PASS | Bluetooth LE list survives the search | 57 before, 57 after
+PASS | Bluetooth LE adverts arrive again after the search | 38 devices heard in the last 8 s
+PASS | Read services gives an outcome on 'a laptop' (-50 dBm) | 7 s ok=True Services=1101 110a 110e 111f 1ff31936-572e-4b36-a2bf-b2409b1aa6f4; Offers=Audio source, Hands-free gateway, Remote control, Serial port The list is kept on this device's screen and in probes.txt.
+PASS |   services kept on its screen | Usually this one device (stable address)
+PASS | Wi-Fi distance switch off by default
+NOTE | access points offering distance measurement | 0 offer it, 97 do not: 
+PASS | Wi-Fi distance switch turns on
+PASS | Wi-Fi device screen offers no active tool, explains why | ide) Distance in metres (RTT) does not work on a Wi-Fi device — only on an access point that answers timing requests. Use the signal meter above to judge how close it is.
+NOTE | snapshots now | [(1, '23:49', 'Work'), (2, '23:50', 'Kitchen   test'), (3, '23:51', '')] at 23:56:11
+NOTE | joined addresses right now | 0 devices; 
+PASS | Find My items in view all use static random addresses (none flagged as not-a-tag) | 4 items, address classes {3: 4}, flagged 0
+PASS | screen off: still scanning | mWakefulness=Dozing
+PASS | screen off: tags still heard | 2 of 9 tags heard in the last 20 s
+NOTE | screen off: other Bluetooth | 4 of 43 heard in the last 20 s (Android limits wide scans with the screen off)
+PASS | screen off: ALFA keeps listening | 41479 -> 53995 frames
+PASS | screen off: Wi-Fi rows still fresh | 119 of 181
+PASS | screen on again: Bluetooth list fresh | 42 of 51
+NOTE | memory | 
+NOTE | cpu | 
+NOTE | battery | level: 30 temperature: 275
+PASS | auto-snapshot fired by itself after 10 minutes | [(1, '23:49', 'Work', 174), (2, '23:50', 'Kitchen   test', 195), (3, '23:51', '', 179), (4, '00:02', 'auto', 273)]
+NOTE | snapshots | [(1, '23:49', 'Work'), (2, '23:50', 'Kitchen   test'), (3, '23:51', ''), (4, '00:02', 'auto')] now 00:12
+PASS | private Bluetooth addresses get joined during a normal scan | 4 of 57 Bluetooth devices; Apple device <- 1 earlier, about 185 ms, in view 9 min || Bluetooth device <- 1 earlier, about 285 ms, in view 9 min || Apple device <- 1 earlier, about 185 ms, in view 9 min || iPhone/Nearby <- 1 earlier, about 295 ms, in view 9 min
+PASS | joined older addresses are gone from the list | 4 older addresses
+NOTE | intervals of joined devices | ['about 185 ms', 'about 285 ms', 'about 185 ms', 'about 295 ms']
+PASS | no crash or not-responding report in the phone's log | 280604 log lines checked; 0 hits 
+PASS | Active mode switches off again
+PASS | active buttons disappear when Active mode is off

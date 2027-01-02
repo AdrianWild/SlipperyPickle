@@ -1,0 +1,21 @@
+SlipperyPickle Android 0.14.1 - phone checks (1 January 2027)
+The chosen Wi-Fi radio is highlighted. Tested with a USB adapter on wlan1.
+The adapter started in under a second, so the 'starting' wording was not seen on screen.
+An earlier run stopped at 'wlan1 is listed' because the test script had not started scanning; it is not repeated here.
+== 0.14.1: chosen Wi-Fi radio is highlighted ==
+PASS | app is 0.14.1 | 0.14.1
+NOTE | state at start | scanning=False capture=''
+NOTE | after start | scanning=True
+NOTE | radios found | wlan0(cnss_pci,usb=False,on=False), wlan1(rtl88XXau,usb=True,on=True) err=
+PASS | wlan1 is listed
+PASS | not chosen: row is plain grey | rgb(19, 26, 35) / name rgb(230, 237, 243)
+PASS | on tap the row turns green at once | rgb(18, 56, 43) name rgb(61, 220, 151) badge rgb(61, 220, 151) | 'EXT\nRealtek RTL8812AU (ALFA AWUS036ACH)\nwlan1 · driver rtl88XXau ·\nlistening, tap to stop'
+PASS | it says starting or listening | EXT / Realtek RTL8812AU (ALFA AWUS036ACH) / wlan1 · driver rtl88XXau · / listening, tap to stop
+PASS | wlan1 starts listening | after 1s err=''
+PASS | still green once listening (after the 8 s starting window) | EXT / Realtek RTL8812AU (ALFA AWUS036ACH) / wlan1 · driver rtl88XXau · / listening, tap to stop
+PASS | the radio not chosen stays grey | rgb(19, 26, 35)
+NOTE | capture line | wlan1 (rtl88XXau) · 857 frames
+NOTE | just after tapping to stop | sel=True 'EXT\nRealtek RTL8812AU (ALFA AWUS036ACH)\nwlan1 · driver rtl88XXau ·\nlistening, tap to stop'
+PASS | tap again: listening stops and the row goes grey | after 1s rgb(19, 26, 35)
+PASS | wlan1 released
+PASS | no crash or freeze in the log | 0

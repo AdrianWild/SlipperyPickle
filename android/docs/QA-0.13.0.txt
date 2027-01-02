@@ -1,0 +1,38 @@
+SlipperyPickle Android 0.13.0 - phone checks of the new Report screen (1 January 2027)
+Run on the test phone with the session already on it (9 snapshots). Names and addresses removed.
+
+== 0.13.0: Report screen ==
+PASS | app is 0.13.0 | 0.13.0
+PASS | session has snapshots to compare | 9 snapshots
+PASS | one row per recognised device | 332 rows, 332 devices
+PASS | four tiles like Radar | 332 Devices | 29 Tags | 103 Bluetooth | 200 Wi-Fi
+PASS | tile Tags filters the list | 29 rows
+PASS | tile Bluetooth filters the list | 103 rows
+PASS | tile Wi-Fi filters the list | 200 rows
+PASS | tile Devices filters the list | 332 rows
+PASS | row says 'seen in N of M snapshots' | Apple AirTag / (address) · Separated / seen in / 5 of 9 / snapshots
+PASS | every device lists its snapshots and identifiers | 332 devices checked, 0 wrong
+NOTE | devices recognised under more than one address | 7; Wi-Fi devices with a fingerprint: 25
+PASS | device sheet #0 shows snapshots and identifiers | BLE, 1 address(es); shows: Address, Bluetooth company, Model / type
+PASS | device sheet #59 shows snapshots and identifiers | WIFI, 2 address(es); shows: Addresses used, Maker (from address), Wi-Fi fingerprint, Stable fingerprint, Asks for networks
+PASS | device sheet #59 shows snapshots and identifiers | WIFI, 2 address(es); shows: Addresses used, Maker (from address), Wi-Fi fingerprint, Stable fingerprint, Asks for networks
+PASS | sheet closes
+PASS | text report still there
+PASS | report kept when switching tabs
+PASS | no crash or freeze in the log | 0
+
+Unit tests: 284 pass, 0 fail.
+Not checked: the Report screen with more than a few hundred rows; pictures in docs/img use made-up devices.
+
+== 0.13.1: Report Wi-Fi switch and sheet order ==
+PASS | app is 0.13.1 | 0.13.1
+PASS | no Wi-Fi switch until the Wi-Fi tile is chosen
+PASS | Wi-Fi tile shows All / Devices / Access points with counts | All 202 | Devices 92 | Access points 110
+PASS | switch 'Devices' filters the report | 92 rows, 0 access points
+PASS | switch 'Access points' filters the report | 110 rows, 110 access points
+PASS | switch 'All' filters the report | 202 rows, 110 access points
+PASS | tapping a filtered row opens the right device
+PASS | identifiers come before the snapshot list | identifiers at 134, snapshots at 285
+PASS | Radar's own Wi-Fi switch is unaffected
+PASS | back to all devices | 356 rows
+PASS | no crash or freeze in the log | 0

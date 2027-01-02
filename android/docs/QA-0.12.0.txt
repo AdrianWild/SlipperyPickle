@@ -1,0 +1,115 @@
+=== 0.12.0 ===
+PASS | 0.12.0 installed | 0.12.0
+PASS | launch: paused, Active off, see-through off
+NOTE | before scanning: driver loaded / wlan1 | 0 0 
+PASS | after a real reboot: driver reloaded and ALFA listening by itself | 5 s; Starting on wlan1... | 
+NOTE | driver / wlan1 type now | 2 803 
+PASS | list fills: tags, Bluetooth, Wi-Fi | {'T': 8, 'B': 49, 'W': 140}
+PASS | Wi-Fi devices present | 41
+PASS | rows well-formed | 197 rows
+PASS | Wi-Fi switch 'dev' | 43 rows
+PASS | Wi-Fi switch 'ap' | 99 rows
+PASS | volume down: A to Z
+PASS | again: Z to A
+PASS | volume up: by signal, note shown | Sorted by signal, strongest first · volume keys change it
+PASS | volume unchanged on the list | [V] volume is 0 in range [0..15]
+PASS | title: only S and P turn | ['0S', '8P']
+PASS | stable fingerprint beside every fingerprint | 12/12
+NOTE | network access lines / Apple kind lines | 12 / 11
+PASS | snapshot saved, 16 fields each | 210 records
+PASS | Compare | 9 snapshots, 303 recurring
+PASS | see-through slider sets 60% | 60%
+PASS | slider back to Off
+PASS | volume keys normal on More | [V] volume is 0 in range [0..15] -> [V] volume is 1 in range [0..15]
+PASS | phone's own Wi-Fi still connected while the ALFA listens | (first attempt ran without root and could not read the link)
+PASS | device screen has Locate (passive)
+PASS | Locate opens and is running | gps=None rssi=-60
+PASS | it shows the live signal | -60 dBm, heard 1 s ago
+PASS | GPS is requested only while Locate is open | before 0, open 4
+NOTE | real GPS indoors after 8 s | {'acc': 5, 'age': 2}
+PASS | Back returns to the device screen
+NOTE | Bluetooth device: simulated GPS seen by the app | {'acc': 4, 'age': 1}
+PASS | Bluetooth device: Mark measures for a few seconds, then adds the spot | spot rssi -62 | 
+PASS | Bluetooth device: two spots are not enough | Mark at least 3 spots (2 so far).
+PASS | Bluetooth device: four spots give an estimate | about 31 m south-west of you, could be off by 13 m
+PASS | spots placed where they were marked | [(0, 0), (40, 0), (15, 35), (45, 40)]
+PASS | phone did not move, so it says the estimate is weak | The signal barely changed between spots, so this is a weak estimate.
+PASS | plot drawn with spots, you and the estimate
+PASS | wording on screen
+PASS | volume keys are normal on the Locate screen
+PASS | Remove last spot
+PASS | Clear spots
+PASS | spots too close together are refused | The spots are too close together (2 m apart, position known to ±4 m). Mark spots further apart.
+PASS | spots in a line are flagged | The spots are nearly in a line, so the device could equally 
+PASS | closing the sheet stops Locate
+NOTE | tag: simulated GPS seen by the app | {'acc': 4, 'age': 1}
+PASS | tag: Mark measures for a few seconds, then adds the spot | spot rssi -70 | 
+PASS | tag: two spots are not enough | Mark at least 3 spots (2 so far).
+PASS | tag: three spots give an estimate | about 30 m south, off by up to 16 m | 
+NOTE | access point: simulated GPS seen by the app | {'acc': 4, 'age': 1}
+PASS | access point: Mark measures for a few seconds, then adds the spot | spot rssi -14 | 
+PASS | access point: two spots are not enough | Mark at least 3 spots (2 so far).
+NOTE | access point: first run gave no estimate for a very strong reading (-14 to -20 dBm through the ALFA) - fixed, re-run below
+NOTE | access point: radio held on its channel | wlan1 (rtl88XXau) · 45234 frames · staying on channel 5
+NOTE | Wi-Fi device: simulated GPS seen by the app | {'acc': 4, 'age': 1}
+PASS | Wi-Fi device: Mark measures for a few seconds, then adds the spot | spot rssi -20 | 
+PASS | Wi-Fi device: two spots are not enough | Mark at least 3 spots (2 so far).
+NOTE | Wi-Fi device: first run gave no estimate for a very strong reading (-14 to -20 dBm through the ALFA) - fixed, re-run below
+NOTE | Wi-Fi device: radio held on its channel | wlan1 (rtl88XXau) · 56701 frames · staying on channel 157
+PASS | a device that is not heard: spot refused | The device was not heard at this spot. Move closer and try again.
+NOTE | test GPS provider removed | 4
+PASS | after the update: ALFA listening again by itself | 4 s
+PASS | GPS is released on leaving Locate | open: 7 started / 6 ended; after: 7 / 7; service: ProviderRequest[OFF]
+NOTE | access point: the same very strong reading at spots 40 m apart (the phone was not moving) was still refused - changed to a rough estimate with a warning, re-run below
+PASS | Wi-Fi device: three spots give an estimate | readings [-18, -19, -18] dBm; about 36 m south, off by up to 4 m | 
+PASS | test GPS provider removed; the phone's real GPS is back
+PASS | Active mode off at launch; Classic search hidden
+PASS | switching on asks once, with the detectability warning
+PASS | Active mode on
+PASS | Probe (Nest device A) names the services | 2 s: Nest (feaf)
+PASS | Probe (Nest device B) names the services | 2 s: Nest (feaf)
+PASS | Probe (Bluetooth device) names the services | 1 s: Google (fef3), 1 unnamed (fcf1)
+PASS | at least one Probe succeeded | 3
+PASS | Read info on a tag (Samsung SmartTag) finishes cleanly | ok: Name=(tag name); Manufacturer=?; Model=?; Firmware=?; Offers=Samsung SmartTag (fd; Service
+PASS | Ring finishes cleanly | no: 
+PASS | unknown address fails cleanly
+NOTE | Classic search | 0 found; status: Searching…
+PASS | Active mode off again
+PASS | Locate is not offered with demo data
+PASS | no crash or freeze in the log | 0
+NOTE | left | scanning False active False demo False see 0
+PASS | access point: three spots give an estimate | readings [-14, -14, -16] dBm; about 26 m south, off by up to 19 m | The readings do not agree on one position, so treat this as 
+PASS | Wi-Fi device: three spots give an estimate | readings [-18, -19, -19] dBm; about 25 m south, off by up to 19 m | The readings do not agree on one position, so treat this as 
+PASS | Bluetooth device: three spots give an estimate | readings [-61, -64, -64] dBm; about 25 m south, off by up to 13 m | The readings do not agree on one position, so treat this as 
+PASS | tag: three spots give an estimate | readings [-67, -67, -66] dBm; about 22 m south, off by up to 12 m | The readings do not agree on one position, so treat this as 
+PASS | test GPS provider removed; the phone's real GPS is back
+NOTE | Ring result on Samsung SmartTag | {"busy": false, "done": true, "ok": false, "kind": "ring", "mac": "(address removed)", "label": "Samsung SmartTag", "phase": "", "message": "Ringing isn't available for 'Samsung SmartTag'. Tile, Chipo
+NOTE | Classic search found nothing on the first try: the only Classic device nearby (the Mac) was not discoverable at that moment; re-run below
+PASS | no crash or freeze in the log (final build) | 0
+NOTE | left | scanning False active False demo False see 0
+PASS | Classic search finds a device | 1 after 4 s
+PASS | Read services (Classic) names what it offers | Audio source, Hands-free gateway, Remote control, Serial port | The list is kept on this device's screen and in pr
+PASS | Classic device screen shows it afterwards | Serial port, Audio source, Remote control, Hands-free gateway, 1 of the maker's own
+PASS | test GPS provider removed
+PASS | no crash in the log
+PASS | final build: Locate estimate, with the right warning for a phone that did not move | about 32 m south-west, off by up to 13 m | The signal barely changed between spots, so this i
+PASS | test GPS provider removed
+=== 0.12.1 ===
+PASS | 0.12.1 installed | 0.12.1
+PASS | ALFA listening again by itself after the update | 4 s
+PASS | list fills | {'T': 10, 'B': 49, 'W': 163}
+NOTE | real Fast Pair adverts heard in 90 s | 0: 
+PASS | demo Fast Pair accessory shows pairing mode and model ID | In pairing mode · model ID 001122
+PASS | no Fast Pair line on other devices
+PASS | no crash in the log
+=== 0.12.2 ===
+PASS | 0.12.2 installed | 0.12.2
+PASS | header shows the logo and the company line | by ECLECTIC DESIGNS Inc.
+PASS | header still fits: name, version and Paused pill on one row | 58
+PASS | tapping the name opens About with logo, company and site | SlipperyPickle /  / 0.12.2 · by ECLECTIC DESIGNS Inc. /  / Eclecticdesigns.ca / Close
+PASS | title sweep and S/P turn still work inside the new header | ['0S', '8P']
+PASS | Locate still works | 3 m north
+PASS | test GPS provider removed
+PASS | no crash in the log
+PASS | Locate on the final 0.12.2 build | 26 m north-east, off by up to 11 m
+PASS | test GPS provider removed

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SlipperyPickle</title>
+<style>
+:root{--bg:#0b0f14;--panel:#131a23;--panel2:#1a2330;--line:#243040;--text:#e6edf3;--dim:#8b9bb0;
+  --go:#3ddc97;--tag:#ffb020;--bad:#ff5d5d;--bt:#5aa9ff;--wifi:#b08cff;--mono:ui-monospace,"Roboto Mono",Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.35 system-ui,Roboto,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px 10px}
+header h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px;flex:1}
+#about{display:flex;align-items:center;gap:9px;min-width:0;flex:1;text-align:left;padding:0;color:inherit}#brandLogo{width:34px;height:34px;border-radius:6px;flex:none;display:block}#brandText{display:flex;flex-direction:column;line-height:1.15;min-width:0}#by{font-size:11px;color:var(--dim)}
+#brand{perspective:300px}#brand i{font-style:normal;display:inline-block;transition:color .28s linear}#brand i.turn{animation:turn .6s ease-out}@keyframes turn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+header h1 small{font:11px var(--mono);color:var(--dim);margin-left:6px}
+.pill{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:18px;background:var(--panel2);font-weight:600;font-size:13px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.pill.on{background:#12382b;color:var(--go)}.pill.on i{background:var(--go);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+main{flex:1;overflow-y:auto;padding:0 12px 96px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--panel)}
+nav button{flex:1;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim)}
+nav button.on{color:var(--go)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.banner{margin:0 0 10px;padding:9px 12px;border-radius:10px;font-size:13px}
+.banner.demo{background:#2a2140;color:#cdb9ff;border:1px dashed #6b54a8}
+.banner.note{background:#3a2a10;color:#ffd58a}
+.alert{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:12px;border-radius:12px;background:#3a1518;border:1px solid #7a2a30}
+.alert b{display:block;color:#ffb3b3;font-size:14px}.alert span{font-size:13px;color:#f0c9c9}
+.alert button{margin-left:auto;padding:8px 14px;border-radius:9px;background:var(--bad);color:#1a0406;font-weight:700;font-size:13px}
+.stats{display:flex;gap:8px;margin:0 0 10px}
+.stat{flex:1;background:var(--panel);border:2px solid transparent;border-radius:12px;padding:7px 6px 6px;text-align:center;color:inherit;font:inherit}
+.stat.on{border-color:var(--text);background:var(--panel2)}
+.slide{display:flex;align-items:center;gap:12px;margin-top:10px}.slide input{flex:1;accent-color:var(--ok,#3ddc97);height:28px}.slide b{width:44px;text-align:right;font-weight:600}
+.plot{width:100%;max-width:340px;display:block;margin:10px auto 2px;background:var(--panel);border-radius:12px}.plot text{fill:var(--dim);font-size:11px}.plot .num{fill:var(--bg);font-weight:700}.plot .spot{fill:var(--text)}.plot .est{fill:#3ddc97}.plot .errc{fill:rgba(61,220,151,.14);stroke:#3ddc97;stroke-dasharray:4 4}.plot .you{fill:#6fb1ff}.plot .bar{stroke:var(--dim);stroke-width:2}
+.seenb{display:block;font:650 16px var(--mono);text-align:right;white-space:nowrap}.seenl{display:block;font-size:10px;font-weight:500;font-family:system-ui,sans-serif;color:var(--dim);text-align:right}
+.snapc{width:100%;text-align:left;background:none;color:inherit;font:inherit;border:0;border-radius:0;display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);opacity:.45}.snapc:last-child{border-bottom:0}.snapc.in{opacity:1}.snapc b{font:650 14px var(--mono);width:30px}.snapc span{flex:1;font-size:13px}.snapc i{font-style:normal;font-size:12px;color:var(--dim)}.snapc.in i{color:var(--go)}.snapc em{font-style:normal;color:var(--dim);width:10px}.snapc.open{opacity:1}.snapw{padding:2px 0 10px 40px;border-bottom:1px solid var(--line)}.snapw p{margin:6px 0;font-size:13px;color:var(--dim)}.snapw .btn{margin:8px 0 0}
+.kv b{white-space:pre-line}
+.sortnote{font-size:11px;color:var(--dim);margin:-4px 2px 8px}
+.wseg{display:flex;gap:6px;margin:-2px 0 10px}.wseg button{flex:1;background:var(--panel);border:1px solid transparent;border-radius:9px;padding:6px 4px;color:var(--dim);font:inherit;font-size:12px}.wseg button.on{border-color:var(--wifi);color:var(--text)}.wseg b{font-weight:650}
+.stat b{display:block;font-size:20px;font-weight:650}.stat span{font-size:11px;color:var(--dim)}
+.stat.t b{color:var(--tag)}.stat.b b{color:var(--bt)}.stat.w b{color:var(--wifi)}
+.hidden-note{font-size:12px;color:var(--dim);margin:0 4px 8px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;margin:0 0 6px;background:var(--panel);border-radius:12px}
+.row.sep{border:1px solid #7a2a30;background:#22161a}
+.row.sel{background:#12382b;box-shadow:inset 0 0 0 1px var(--go)}.row.sel .who>b{color:var(--go)}.row.sel .badge{background:var(--go);color:#04140d}
+.badge{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:700 16px var(--mono)}
+.kindbar{flex:none;width:5px;align-self:stretch;border-radius:3px;margin:1px 0}.kindbar.T{background:var(--tag)}.kindbar.B{background:var(--bt)}.kindbar.W{background:var(--wifi)}
+.badge.usb{font-size:12px}.badge.T{background:#3a2a08;color:var(--tag)}.badge.B{background:#10273f;color:var(--bt)}.badge.W{background:#261c3f;color:var(--wifi)}
+.who{flex:1;min-width:0}.who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.who .mac{font-family:var(--mono)}
+.sig{flex:none;text-align:right;font:600 14px var(--mono)}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px;justify-content:flex-end;margin-bottom:3px}
+.bars i{width:4px;background:var(--line);border-radius:1px}.bars i.f{background:var(--go)}
+.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}.bars i:nth-child(3){height:9px}.bars i:nth-child(4){height:11px}.bars i:nth-child(5){height:14px}
+.empty{text-align:center;color:var(--dim);padding:34px 20px}
+.empty h2{color:var(--text);font-size:18px;margin:0 0 8px}.empty p{margin:0 0 18px;font-size:14px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--panel2);font-weight:650;text-align:center;margin:0 0 10px}
+.btn.go{background:var(--go);color:#04140d}.btn.danger{color:var(--bad)}.btn:disabled{opacity:.4}
+.btn.warn{background:#3a2a08;color:var(--tag);border:1px solid #6b4d10}.sw.on.warn{background:var(--tag)}
+.banner.warnb{background:#3a1518;color:#f0c9c9;border:1px solid #7a2a30;margin:0 0 12px}.banner.warnb b{color:#ffb3b3}
+.banner.good{background:#12382b;color:var(--go)}
+.spin{width:30px;height:30px;margin:6px auto 10px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--tag);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.btn.link{background:none;color:var(--dim);font-weight:500;padding:8px}
+#fab{position:fixed;right:16px;bottom:78px;height:54px;padding:0 20px;border-radius:27px;background:var(--go);color:#04140d;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0009}
+#fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
+h3{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim);margin:18px 4px 8px;font-weight:650}
+.card{background:var(--panel);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.card p{margin:4px 0 0;font-size:13px;color:var(--dim)}
+.kv{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:0}
+.kv span{flex:none;width:108px;color:var(--dim)}.kv b{font-weight:500;word-break:break-word;user-select:text;-webkit-user-select:text}
+.seg{display:flex;background:var(--panel2);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;padding:8px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--dim)}.seg button.on{background:var(--text);color:var(--bg)}
+.snap{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.snap:last-child{border:0}
+.snap i{font:600 13px var(--mono);color:var(--dim);font-style:normal;width:30px}.snap b{flex:1;font-weight:500}.snap span{font-size:13px;color:var(--dim)}
+.lab{font-size:11px;padding:2px 8px;border-radius:9px;background:var(--panel2);color:var(--dim);margin-left:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tile{background:var(--panel);border-radius:12px;padding:12px}.tile b{display:block;font-size:24px;font-weight:650}.tile span{font-size:12px;color:var(--dim)}
+.tile.warn b{color:var(--tag)}.tile.bad b{color:var(--bad)}
+.rec{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rec:last-child{border:0}
+.rec .seen{flex:none;font:700 13px var(--mono);padding:5px 7px;border-radius:8px;background:var(--panel2)}
+.rec .who span{white-space:normal}
+pre{font:11px/1.45 var(--mono);color:var(--dim);white-space:pre;overflow-x:auto;margin:0;user-select:text;-webkit-user-select:text}
+.toggle{display:flex;align-items:center;gap:12px}.toggle>div:first-child{flex:1}
+.sw{flex:none;width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:.15s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--text);transition:.15s}
+.sw.on{background:var(--go)}.sw.on::after{left:23px;background:#04140d}
+/* sheets */
+#shade{position:fixed;inset:0;background:#000a;display:none;z-index:5}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;border-top:1px solid var(--line);padding:8px 16px 20px;display:none;z-index:6}
+.sheet::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 12px}
+.sheet h2{font-size:18px;margin:0 0 2px}.sheet .sub{color:var(--dim);font-size:13px;margin:0 0 12px}
+.meter{background:var(--panel);border-radius:14px;padding:14px;margin:0 0 12px}
+.meter .big{font:650 40px var(--mono);line-height:1}.meter .big small{font-size:15px;color:var(--dim);font-weight:500}
+.meter .trend{float:right;font-weight:700;font-size:14px;margin-top:14px}
+.meter .trend.up{color:var(--go)}.meter .trend.down{color:var(--bt)}.meter .trend.flat{color:var(--dim)}.meter .trend.lost{color:var(--bad)}
+.track{height:10px;border-radius:5px;background:var(--panel2);margin:12px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2a6f55,var(--go));transition:width .5s}
+.meter svg{width:100%;height:44px;display:block}.meter svg polyline{fill:none;stroke:var(--go);stroke-width:1.6}
+.meter p{margin:6px 0 0;font-size:12px;color:var(--dim)}
+.labels{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.labels button{padding:11px 16px;border-radius:20px;background:var(--panel2);font-weight:600}
+.off{font-size:12px;color:var(--dim);padding:10px 12px;border:1px dashed var(--line);border-radius:10px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:142px;transform:translateX(-50%);background:#e6edf3;color:#0b0f14;padding:10px 16px;border-radius:20px;font-weight:600;font-size:13px;display:none;z-index:9;max-width:86%;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><button id="about" data-act="about"><img id="brandLogo" src="eclectic-logo.png" alt="ECLECTIC DESIGNS"><span id="brandText"><h1><span id="brand">SlipperyPickle</span><small id="ver"></small></h1><span id="by">by ECLECTIC DESIGNS Inc.</span></span></button><button class="pill" id="scan"><i></i><span>Paused</span></button></header>
+  <main id="view"></main>
+  <button id="fab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>Snapshot</button>
+  <nav id="nav">
+    <button data-tab="radar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18 6"/></svg>Radar</button>
+    <button data-tab="snaps"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.5"/><rect x="4" y="11" width="16" height="4" rx="1.5"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg>Snapshots</button>
+    <button data-tab="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-4M12 17v-7M15 17v-2"/></svg>Report</button>
+    <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg>More</button>
+  </nav>
+</div>
+<div id="shade"></div>
+<div class="sheet" id="sheet"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* ---------- preview bridge: used only when the page is opened outside the app (browser preview).
+   Inside the app, window.SP is the real engine. Every device below is made up. ---------- */
+function makePreviewBridge(){
+  var t0=Date.now()/1000, snaps=[], known={}, hide=true, auto=0, see=0, scanning=true, last=null, active=false, range=false, job={busy:false,done:false}, cap="", capOn={}, capSet=function(){cap=Object.keys(capOn).map(function(n){return (n==="wlan0"?"This phone\u2019s Wi-Fi":n+" (mt76x2u)")+" \u00b7 preview";}).join("  +  ");};
+  var D=[["A1","T","Apple AirTag","Separated",-58],["A2","T","Apple AirTag","",-71],
+    ["B1","T","Samsung SmartTag","",-66],["B2","T","Tile tag","",-80],["C1","B","iPhone/Nearby","Apple device",-49],
+    ["C2","B","AirPods Pro","Apple device",-62],["D1","B","Patio Speaker","Sony device",-55],["C3","B","Samsung device","",-74],
+    ["C4","B","FastPair","Bluetooth device",-77],["D2","B","Microsoft device","",-83],["D3","T","Tracker tag","",-88],
+    ["E1","W","Harbour-Cafe-Guest","Access point · 2.4 GHz",-52,1],["E2","W","Northwind-5G","Access point · 5 GHz",-64],["E3","W","(hidden network)","Access point · 5 GHz",-79]];
+  function rows(){var t=Date.now()/1000;return D.map(function(d,i){return {mac:"00:00:5E:00:53:"+d[0],flag:d[1],ap:d[1]==="W"&&/ AP|Access point/.test(d[3]),label:d[2],sub:d[3],
+      rssi:Math.round(d[4]+7*Math.sin(t/9+i*1.7)+2*Math.sin(t*1.3+i)),sep:/Separated/.test(d[3]),age:0};}).sort(function(a,b){return b.rssi-a.rssi;});}
+  return {
+    state:function(){var all=scanning?rows():[], r=all.filter(function(x){return !(hide&&known[x.mac]);}), c=function(f){return r.filter(function(x){return x.flag==f;}).length;};
+      return JSON.stringify({version:"preview",see:see,scanning:scanning,demo:true,capture:cap,captureOwn:!!capOn.wlan0,active:active,range:active&&range,note:"",classic:"",stats:{dev:r.length,bt:c("B"),wifi:c("W"),tags:c("T"),known:all.length-r.length},
+        hideKnown:hide,auto:auto,knownCount:Object.keys(known).length,oldSessions:0,threshold:2,labels:["Home","Work","Car","Transit","Shop","Outdoors"],rows:r,
+        alerts:r.filter(function(x){return x.sep;}).map(function(x){return {mac:x.mac,type:x.label,rssi:x.rssi};}),snaps:snaps});},
+    detail:function(mac){var x=rows().filter(function(r){return r.mac==mac;})[0]; if(!x) return '{"gone":true}';
+      var l=[["Address",x.mac],["Seen via",x.flag=="W"?"Wi-Fi (access point)":"Bluetooth LE"],["Type",x.label]];
+      if(x.sep) l.push(["Status","Reports it is away from its owner"]);
+      if(x.flag!="W"){l.push(["Address type",x.mac.slice(-2,-1)=="D"?"Public (stable)":"Random (rotates)"]);l.push(["Connectable",x.sep?"Yes":"No"]);}
+      else l.push(["Band",x.sub.replace("Access point · ","")]);
+      l.push(["In view for",Math.max(1,Math.round((Date.now()/1000-t0)/60))+" min"]);
+      return JSON.stringify({mac:x.mac,flag:x.flag,label:x.label,rssi:x.rssi,age:0,known:!!known[x.mac],rtt:x.mac.slice(-2)=="E1",lines:l});},
+    snapshot:function(label){var n=snaps.length+1,d=new Date();snaps.push({n:n,time:("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),label:label,count:rows().length});return JSON.stringify({n:n,count:rows().length});},
+    compare:function(){ if(snaps.length<2) return JSON.stringify({ok:false,error:"Need at least 2 snapshots (have "+snaps.length+")."});
+      var n=snaps.length, mk=function(l,o,r,m,tr,ap,k){return {seen:n,of:n,label:l,os:o,radio:r,mac:"00:00:5E:00:53:"+m,dwell:Math.round(Date.now()/1000-t0),sessions:1,ap:!!ap,tracker:tr||"",kind:k||"",sep:/separated/.test(tr||""),tracked:!tr};};
+      last={ok:true,snapshots:n,known:Object.keys(known).length,separated:1,tagPeak:5,
+        trackers:[mk("Apple AirTag","tag","BLE","A1","AirTag [separated]"),mk("Samsung SmartTag","tag","BLE","B1","SmartTag"),mk("Tile tag","tag","BLE","B2","Tile")],
+        recurring:[mk("Patio Speaker","-","BLE","D1","",0,"Sony device"),mk("Harbour-Cafe-Guest","-","WIFI","E1","",1,"Access point"),mk("Northwind-5G","-","WIFI","E2","",1,"Access point"),mk("AirPods Pro","iOS/macOS","BLE","C2","",0,"Apple device")],
+        text:"=== SlipperyPickle (Android) identity correlation ===\nSnapshots : "+n+"   Threshold: 2\n\n(preview data)"};
+      return JSON.stringify(last);},
+    learnKnown:function(){var b=Object.keys(known).length,n=0,t=0;rows().forEach(function(x){if(x.flag=="T")t++;else{known[x.mac]=1;n++;}});return JSON.stringify({learned:n,tagsSkipped:t,before:b,after:Object.keys(known).length});},
+    markKnown:function(mac){known[mac]=1;}, clear:function(w){if(w=="known")known={};}, setAuto:function(m){auto=m;}, setHideKnown:function(on){hide=on;}, setSaveLoc:function(){}, openMap:function(){return true;}, cellOff:function(){return false;}, setCell:function(){return "switched";}, openSite:function(){}, volKeys:function(){}, setSee:function(p){see=p;document.body.style.opacity=1-p/100;},
+    newSession:function(){snaps=[];last=null;}, rootScan:function(){}, rootStatus:function(){return JSON.stringify({scanning:false,scanned:true,rooted:true,running:!!cap,error:"",adapters:[{name:"wlan0",driver:"built-in",usb:false,product:"",builtin:true,on:!!capOn.wlan0},{name:"wlan1",driver:"mt76x2u",usb:true,product:"Wireless adapter",on:!!capOn.wlan1}],nodriver:[]});},
+    rootStart:function(n){capOn[n]=1;capSet();}, rootStopOne:function(n){delete capOn[n];capSet();}, rootStop:function(){capOn={};capSet();}, rootFocus:function(){},
+    setActive:function(on){active=on;if(!on)range=false;}, classicSearch:function(){}, rootLoadDriver:function(){}, setRange:function(on){range=on&&active;}, activeStatus:function(){return JSON.stringify(job);},
+    activeStart:function(kind,mac,label){job={busy:true,done:false,ok:false,kind:kind,mac:mac,label:label,phase:"Connecting...",message:"",lines:[]};
+      setTimeout(function(){job.busy=false;job.done=true;job.message="Preview only: the active tools need the app on a phone.";},1500);}, setScan:function(on){scanning=on;}, setDemo:function(){}, share:function(){toast("Sharing works in the app");}
+  };
+}
+var SPB = window.SP || makePreviewBridge();
+
+/* ---------- helpers ---------- */
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function call(name){try{var a=[].slice.call(arguments,1);var r=SPB[name].apply(SPB,a);return (typeof r==="string"&&r)?JSON.parse(r):r;}catch(e){return null;}}
+function bars(rssi){var n=rssi>=-55?5:rssi>=-65?4:rssi>=-75?3:rssi>=-85?2:1,h="";for(var i=1;i<=5;i++)h+='<i'+(i<=n?' class="f"':'')+'></i>';return '<div class="bars">'+h+'</div>';}
+function short(mac){return mac.slice(-8);}
+function mins(s){return s<60?"<1 min":Math.round(s/60)+" min";}
+var toastT; function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(function(){t.style.display="none";},2600);}
+
+/* ---------- state ---------- */
+var S=null, tab="radar", filter="all", wfilter="all", sortBy="sig", sortRev=false, report=null, sheetKind="", sheetMac="", hist=[], touching=false, showRaw=false;
+document.addEventListener("touchstart",function(){touching=true;},{passive:true});
+document.addEventListener("touchend",function(){setTimeout(function(){touching=false;},250);},{passive:true});
+
+function tick(){ var s=call("state"); if(!s) return; S=s; call("volKeys",tab==="radar"&&!sheetKind&&!!(S.scanning||S.demo)); renderChrome(); if(!touching) renderTab(); if(sheetKind==="detail") renderDetail(); if(sheetKind==="job") renderJob(); if(sheetKind==="locate") renderLocate(); if(sheetKind==="adapters") renderAdapters(); }
+
+/* While scanning, a bright green letter runs back and forth along the title, trailed by darker
+   greens. Purely decorative: it stops when scanning stops, and is skipped if the phone asks for
+   reduced motion. */
+var brand={el:null,pos:0,dir:1,timer:0,tail:["#b6fbdc","#3ddc97","#2bbf82","#1f9c69","#167a52","#10593d"]};
+function brandStep(){
+  var l=brand.el.children, n=l.length;
+  for(var i=0;i<n;i++){ var back=(brand.pos-i)*brand.dir; l[i].style.color=(back>=0&&back<brand.tail.length)?brand.tail[back]:"";
+    if(back===1&&(i===0||i===8)){ l[i].classList.remove("turn"); void l[i].offsetWidth; l[i].classList.add("turn"); } }   // only the S and the P turn, when fully green
+  brand.pos+=brand.dir; if(brand.pos>=n-1||brand.pos<=0) brand.dir=-brand.dir;
+}
+function brandRun(on){
+  if(!brand.el){ brand.el=$("brand"); brand.el.innerHTML=brand.el.textContent.split("").map(function(c){return "<i>"+c+"</i>";}).join(""); }
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) on=false;
+  if(on&&!brand.timer) brand.timer=setInterval(function(){ if(!document.hidden) brandStep(); },95);
+  else if(!on&&brand.timer){ clearInterval(brand.timer); brand.timer=0; brand.pos=0; brand.dir=1; [].forEach.call(brand.el.children,function(x){x.style.color="";x.classList.remove("turn");}); }
+}
+function renderChrome(){
+  $("ver").textContent=S.version; brandRun(S.scanning&&!S.demo);
+  var p=$("scan"); p.className="pill"+((S.scanning||S.demo)?" on":""); p.lastChild.textContent=S.demo?"Demo":(S.scanning?"Scanning":"Paused");
+  [].forEach.call($("nav").children,function(b){b.className=b.dataset.tab===tab?"on":"";});
+  $("fab").style.display=(tab==="radar"&&(S.scanning||S.demo)&&!sheetKind)?"flex":"none";
+}
+
+/* ---------- radar ---------- */
+function rowHtml(r){return '<button class="row'+(r.sep?' sep':'')+'" data-mac="'+esc(r.mac)+'"><div class="kindbar '+esc(r.flag)+'"></div>'
+  +'<div class="who"><b>'+esc(r.label)+'</b><span><span class="mac" style="display:inline">'+esc(short(r.mac))+'</span>'+(r.sub?' · '+esc(r.sub):'')+'</span></div>'
+  +'<div class="sig">'+bars(r.rssi)+r.rssi+'</div></button>';}
+function radarHtml(){
+  var h="";
+  if(S.demo) h+='<div class="banner demo"><b>Demo data.</b> These devices are made up, so you can try every screen. Turn it off under More.</div>';
+  if(S.note) h+='<div class="banner note">'+esc(S.note)+'</div>';
+  if(!S.scanning&&!S.demo) return h+'<div class="empty"><h2>Not scanning</h2><p>Listens for nearby Bluetooth devices, tags and Wi-Fi. Sends nothing.</p>'
+    +'<button class="btn go" data-act="start">Start scanning</button></div>';
+  S.alerts.forEach(function(a){h+='<div class="alert"><div><b>Tracker tag away from its owner</b><span>'+esc(short(a.mac))+' · '+esc(a.type)+' · '+a.rssi+' dBm</span></div><button data-mac="'+esc(a.mac)+'">Find</button></div>';});
+  var st=S.stats;
+  // the four counts are also the filter: tap one to show only that kind, tap it again (or Devices) for everything
+  h+='<div class="stats">'+[["all","","Devices",st.dev],["T"," t","Tags",st.tags],["B"," b","Bluetooth",st.bt],["W"," w","Wi-Fi",st.wifi]].map(function(c){return '<button class="stat'+c[1]+(filter===c[0]?' on':'')+'" data-filter="'+c[0]+'"><b>'+c[3]+'</b><span>'+c[2]+'</span></button>';}).join("")+'</div>';
+  if(st.known) h+='<div class="hidden-note">+'+st.known+' known device'+(st.known>1?'s':'')+' hidden</div>';
+  if(filter==="W"){ var nd=S.rows.filter(function(r){return r.flag==="W"&&!r.ap;}).length, na=st.wifi-nd;   // Wi-Fi only: everything, devices, or access points
+    h+='<div class="wseg">'+[["all","All",st.wifi],["dev","Devices",nd],["ap","Access points",na]].map(function(c){return '<button class="'+(wfilter===c[0]?'on':'')+'" data-wf="'+c[0]+'">'+c[1]+' <b>'+c[2]+'</b></button>';}).join("")+'</div>'; }
+  var rows=S.rows.filter(function(r){return (filter==="all"||r.flag===filter)&&(filter!=="W"||wfilter==="all"||(wfilter==="ap")===!!r.ap);});
+  if(!rows.length) h+='<div class="empty"><p>'+(S.rows.length?'Nothing of this kind in view.':'Listening… the first devices appear within a few seconds.')+'</p></div>';
+  if(sortBy==="name") rows=rows.slice().sort(function(a,b){var x=a.label.toLowerCase(),y=b.label.toLowerCase();return x<y?-1:x>y?1:a.mac<b.mac?-1:1;});
+  else rows=rows.slice().sort(function(a,b){return b.rssi-a.rssi;});
+  if(sortRev) rows.reverse();
+  h+='<div class="sortnote">Sorted '+sortName()+' \u00b7 volume keys change it</div>';
+  return h+rows.map(rowHtml).join("");
+}
+
+/* ---------- snapshots ---------- */
+function snapsHtml(){
+  var h='<h3>This session</h3><div class="card">';
+  if(!S.snaps.length) h+='<p style="margin:0">No snapshots yet. A snapshot saves what is in view and clears the list.</p>';
+  S.snaps.forEach(function(s){h+='<div class="snap"><i>#'+s.n+'</i><b>'+esc(s.time)+(s.label?'<span class="lab">'+esc(s.label)+'</span>':'')+'</b><span>'+s.count+' devices</span></div>';});
+  h+='</div><button class="btn go" data-act="compare"'+(S.snaps.length<2?' disabled':'')+'>Compare snapshots</button>';
+  if(S.snaps.length<2) h+='<div class="hidden-note">Compare needs at least 2 snapshots.</div>';
+  h+='<h3>Auto snapshot</h3><div class="card"><div>Take a snapshot on a timer</div><p>Labelled “auto”. Taking one by hand restarts the timer.</p><div class="seg">'
+    +[[0,"Off"],[10,"10 min"],[30,"30 min"],[60,"60 min"]].map(function(o){return '<button class="'+(S.auto===o[0]?'on':'')+'" data-auto="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div></div>';
+  if(S.snaps.length) h+='<button class="btn" data-act="newsession">Start a new session</button>';
+  return h;
+}
+
+/* ---------- report ---------- */
+/* The report looks like the Radar list: the same four tiles and the same rows. Each row is one device
+   recognised in two or more snapshots; the number on the right says in how many. Tap a row for its
+   fingerprint: which snapshots, under which addresses, and what tied them together. */
+var rfilter="all", rwfilter="all", recOpen=-1, recSnap=0;
+function recFlag(d){return d.tracker?"T":d.radio==="WIFI"?"W":"B";}
+function recSub(d){var p=[short(d.mac)]; if(d.kind) p.push(d.kind); if(d.sep) p.push("Separated"); else if(d.ap) p.push("Access point"); if((d.nmacs||1)>1) p.push(d.nmacs+" addresses"); else if(!d.tracked&&!d.tracker) p.push("private addr"); return p.join(" \u00b7 ");}
+function recHtml(d,i){return '<button class="row'+(d.sep?' sep':'')+'" data-rec="'+i+'"><div class="kindbar '+recFlag(d)+'"></div>'
+  +'<div class="who"><b>'+esc(d.label)+'</b><span>'+esc(recSub(d))+'</span></div><div class="sig"><span class="seenl">seen in</span><b class="seenb">'+d.seen+' of '+d.of+'</b><span class="seenl">snapshots</span></div></button>';}
+function recAll(){return report?report.trackers.concat(report.recurring):[];}
+function reportHtml(){
+  if(!report) return '<div class="empty"><h2>No report yet</h2><p>Take two or more snapshots, then compare. The report lists each device recognised in more than one.</p>'
+    +'<button class="btn go" data-act="compare"'+(S.snaps.length<2?' disabled':'')+'>Compare snapshots</button></div>';
+  var r=report, all=recAll(), c=function(f){return all.filter(function(d){return recFlag(d)===f;}).length;};
+  var h='<div class="stats">'+[["all","","Devices",all.length],["T"," t","Tags",c("T")],["B"," b","Bluetooth",c("B")],["W"," w","Wi-Fi",c("W")]].map(function(x){return '<button class="stat'+x[1]+(rfilter===x[0]?' on':'')+'" data-rfilter="'+x[0]+'"><b>'+x[3]+'</b><span>'+x[2]+'</span></button>';}).join("")+'</div>';
+  h+='<div class="sortnote">Recognised in '+S.threshold+' or more of '+r.snapshots+' snapshots'+(r.known?' \u00b7 '+r.known+' known hidden':'')+'</div>';
+  if(rfilter==="W"){ var wl=all.filter(function(d){return recFlag(d)==="W";}), wa=wl.filter(function(d){return d.ap;}).length;   // the same switch as on Radar
+    h+='<div class="wseg">'+[["all","All",wl.length],["dev","Devices",wl.length-wa],["ap","Access points",wa]].map(function(c){return '<button class="'+(rwfilter===c[0]?'on':'')+'" data-rwf="'+c[0]+'">'+c[1]+' <b>'+c[2]+'</b></button>';}).join("")+'</div>'; }
+  var rows=all.map(function(d,i){return [d,i];}).filter(function(x){return (rfilter==="all"||recFlag(x[0])===rfilter)&&(rfilter!=="W"||rwfilter==="all"||(rwfilter==="ap")===!!x[0].ap);});
+  if(rfilter==="T"&&r.trackers.length) h+='<div class="hidden-note">Tags change address, so one tag can be several rows. At most '+r.tagPeak+' were in view at once.</div>';
+  h+=rows.length?rows.map(function(x){return recHtml(x[0],x[1]);}).join(""):'<div class="empty"><p>Nothing here was recognised in more than one snapshot.</p></div>';
+  h+='<button class="btn" data-act="compare">Compare again</button><button class="btn" data-act="share">Share report</button><button class="btn link" data-act="raw">'+(showRaw?'Hide':'Show')+' text report</button>';
+  if(showRaw) h+='<div class="card"><pre>'+esc(r.text)+'</pre></div>';
+  return h;
+}
+function openRec(i){ var d=recAll()[i]; if(!d) return; if(recOpen!==i) recSnap=0; recOpen=i; openSheet("rec");
+  var snaps=S.snaps||[], inn=d.in||[], kv=function(k,v){return v?'<div class="kv"><span>'+k+'</span><b>'+esc(v)+'</b></div>':'';};
+  var air=recSnap?call("cellOff")===true:false;
+  var chips=snaps.map(function(s){var at=inn.indexOf(s.n), sig=at>=0&&d.rssi&&d.rssi[at]<0?d.rssi[at]+' dBm':'', open=recSnap===s.n;
+    var h='<button class="snapc'+(at>=0?' in':'')+(open?' open':'')+'" data-snapc="'+s.n+'"><b>#'+s.n+'</b><span>'+esc(s.time)+(s.label?' \u00b7 '+esc(s.label):'')+'</span><i>'+(at>=0?(sig||'seen'):'not seen')+'</i><em>'+(open?'\u25be':'\u203a')+'</em></button>';
+    if(open) h+='<div class="snapw">'+(s.loc?'<div class="kv"><span>Taken at</span><b>'+s.loc[0].toFixed(5)+', '+s.loc[1].toFixed(5)+'</b></div><div class="kv"><span>Accuracy</span><b>within '+Math.round(s.loc[2])+' m</b></div><div class="kv"><span>Cellular radio</span><b>'+(air?'Off':'On')+'</b></div><button class="btn" data-act="cell">Turn cellular radio '+(air?'on':'off')+'</button><button class="btn" data-act="map" data-n="'+s.n+'">Open in map</button>'
+      :'<p>No location was saved with this snapshot. Switch on <b>More \u203a Save location with snapshots</b> before taking one.</p>')+'</div>';
+    return h;}).join("");
+  $("sheet").innerHTML='<h2>'+esc(d.label)+'</h2><p class="sub">'+esc(recSub(d))+'</p>'
+    +'<div class="meter"><div class="big">'+d.seen+' of '+d.of+'</div><p>Seen in '+d.seen+' of the '+d.of+' snapshots compared.</p><p>'+esc(d.why||"")+'</p></div>'
+    +'<h3>Identifiers and fingerprints</h3><div class="card">'
+    +kv("Kind",recFlag(d)==="T"?"Tracker tag":recFlag(d)==="W"?(d.ap?"Wi-Fi access point":"Wi-Fi device"):"Bluetooth device")
+    +(d.ids||[]).map(function(p){return kv(p[0],p[1]);}).join("")
+    +kv("Address type",d.tracker?"Changes (tag)":d.tracked?"Stable":"Private, changes")
+    +kv("In view",mins(d.dwell))
+    +kv("Earlier sessions",d.tracker?"":!d.tracked?"Cannot be told (address changes)":d.sessions>1?"Seen in "+d.sessions+" sessions":"First session")
+    +'</div>'+(chips?'<h3>Snapshots</h3><div class="card">'+chips+'</div>':'')
+    +'<button class="btn" data-act="close">Close</button>';
+}
+
+/* ---------- more ---------- */
+function moreHtml(){
+  return '<h3>Known devices</h3><div class="card"><div>Known list: '+S.knownCount+' identifier'+(S.knownCount===1?'':'s')+'</div><p>Learn what is around now, so only new devices show. Tags are left out.</p></div>'
+   +'<button class="btn" data-act="learn"'+((S.scanning||S.demo)?'':' disabled')+'>Learn known here</button>'
+   +'<div class="card toggle" data-act="hide"><div>Hide known devices</div><div class="sw'+(S.hideKnown?' on':'')+'"></div></div>'
+   +'<div class="card toggle" data-act="saveloc"><div>Save location with snapshots<p style="margin:4px 0 0">Adds your GPS position to each new snapshot. Off: no position is read.</p></div><div class="sw'+(S.saveLoc?' on':'')+'"></div></div>'
+   +'<h3>Saved data</h3><button class="btn danger" data-act="clearknown">Clear known-devices list</button><button class="btn danger" data-act="clearhist">Clear cross-session history</button>'
+   +'<button class="btn danger" data-act="clearsess"'+(S.oldSessions?'':' disabled')+'>Delete earlier sessions ('+(S.oldSessions||0)+')</button>'
+   +'<h3>Wi-Fi listening · rooted phones</h3><div class="card"><div>'+(S.capture?'Listening: '+esc(S.capture):'Not in use')+'</div><p>Adds Wi-Fi devices, not just access points. Needs root. Receive only.</p></div>'
+   +'<button class="btn" data-act="capchoose"'+(S.demo?' disabled':'')+'>Choose Wi-Fi radios</button>'+(S.capture?'<button class="btn" data-act="capstop">Stop listening</button>':'')
+   +'<h3>Active mode</h3><div class="card toggle" data-act="activetoggle"><div>Allow active tools<p>Adds tools that transmit, each only when tapped. Off at every start.</p></div><div class="sw'+(S.active?' on warn':'')+'"></div></div>'
+   +(S.active?'<div class="card toggle" data-act="rangetoggle"><div>Wi-Fi distance (RTT)<p>Only access points that support it.</p></div><div class="sw'+(S.range?' on warn':'')+'"></div></div>'
+      +'<div class="card"><div>Bluetooth Classic search</div><p>About 12 seconds. Finds discoverable headsets, speakers, cars, TVs and computers.</p></div>'
+      +'<button class="btn warn" data-act="classic"'+((S.classic||!S.scanning)?' disabled':'')+'>'+(S.classic?esc(S.classic):'Search for Classic devices (ACTIVE)')+'</button>':'')
+   +'<h3>Screen</h3><div class="card"><div>See-through screen</div><p>Lets the screen behind this app show through.</p><div class="slide"><input type="range" id="see" min="0" max="85" step="1" value="'+(S.see||0)+'"><b id="seev">'+((S.see||0)?(S.see+'%'):'Off')+'</b></div></div>'
+   +'<h3>Testing</h3><div class="card toggle" data-act="demotoggle"><div>Demo data<p>Made-up devices for trying the app.</p></div><div class="sw'+(S.demo?' on':'')+'"></div></div>'
+   +'<h3>About this build</h3><div class="card"><div>SlipperyPickle for Android '+esc(S.version)+'</div>'
+   +'<p>Listens only, unless Active mode is on. No internet permission.</p></div>';
+}
+
+var lastHtml="";
+function renderTab(){ var v=$("view"), y=v.scrollTop, h=tab==="radar"?radarHtml():tab==="snaps"?snapsHtml():tab==="report"?reportHtml():moreHtml();
+  if(h===lastHtml) return; lastHtml=h; v.innerHTML=h; v.scrollTop=y; }
+
+/* ---------- sheets ---------- */
+function openSheet(kind){sheetKind=kind;$("shade").style.display="block";$("sheet").style.display="block";renderChrome();}
+function closeSheet(){ if(sheetKind==="locate") call("locateStop"); if((sheetKind==="detail"||sheetKind==="locate")&&S.capture) call("rootFocus",""); sheetKind="";sheetMac="";$("shade").style.display="none";$("sheet").style.display="none";renderChrome();}
+$("shade").onclick=closeSheet;
+function openDetail(mac){sheetMac=mac;hist=[];openSheet("detail");renderDetail();}
+function renderDetail(){
+  var d=call("detail",sheetMac), sh=$("sheet");
+  if(!d||d.gone){ sh.innerHTML='<h2>No longer in view</h2><p class="sub">This device has not been heard for a while (or the list was cleared by a snapshot).</p><button class="btn" data-act="close">Close</button>'; return; }
+  // the steadied reading (median of the last few) drives the meter; one raw reading jumps too much to walk by
+  var sig=d.smooth==null?d.rssi:d.smooth, focus=!!S.capture&&d.flag==="W";
+  if(focus) call("rootFocus",sheetMac);          // renewed every second while this screen is open
+  var prev=hist.length?hist[hist.length-1]:null; hist.push(sig); if(hist.length>60) hist.shift();
+  var lost=d.age>(focus?20:d.flag==="W"?100:12), trend=lost?["lost","No signal for "+d.age+" s"]:prev==null?["flat","Move to compare"]:sig>prev+1?["up","▲ Warmer (closer)"]:sig<prev-1?["down","▼ Colder (farther)"]:["flat","Steady"];
+  var pct=Math.max(4,Math.min(100,Math.round((sig+100)/70*100)));
+  var pts=hist.map(function(v,i){return (hist.length>1?i/(hist.length-1)*300:0).toFixed(1)+","+(42-Math.max(0,Math.min(40,(v+100)/70*40))).toFixed(1);}).join(" ");
+  var y=sh.scrollTop;
+  sh.innerHTML='<h2>'+esc(d.label)+'</h2><p class="sub"><span style="font-family:var(--mono)">'+esc(d.mac)+'</span></p>'
+    +'<div class="meter"><span class="trend '+trend[0]+'">'+trend[1]+'</span><div class="big">'+sig+' <small>dBm</small></div><div class="track"><i style="width:'+pct+'%"></i></div>'
+    +'<svg viewBox="0 0 300 44" preserveAspectRatio="none"><polyline points="'+pts+'"/></svg><p>'+(d.near&&!lost?'<b>'+esc(d.near.charAt(0).toUpperCase()+d.near.slice(1))+'</b> (rough guide). ':'')+'Find (passive): stronger means closer.'+(focus?' Radio held on its channel.':'')+'</p></div>'
+    +'<div class="card">'+d.lines.map(function(l){return '<div class="kv"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>';}).join("")+'</div>'
+    +'<button class="btn" data-act="locate">Locate (passive)</button>'
+    +(d.known?'':'<button class="btn" data-act="mark">Mark as known (hide)</button>')
+    +activeHtml(d);
+  sh.scrollTop=y;
+}
+/* ---------- locate: signal at three or more marked spots gives a position estimate (listening only) ---------- */
+function openLocate(){ if(S.demo){toast("Not available with demo data");return;} call("locateStart",sheetMac); sheetKind="locate"; renderLocate(); }
+function locatePlot(L){
+  var pts=L.spots.map(function(p){return [p.x,p.y];}); if(L.you) pts.push([L.you.x,L.you.y]); if(L.ok) pts.push([L.x-L.err,L.y-L.err],[L.x+L.err,L.y+L.err]);
+  if(!pts.length) return "";
+  var x0=Math.min.apply(0,pts.map(function(p){return p[0];})),x1=Math.max.apply(0,pts.map(function(p){return p[0];})),y0=Math.min.apply(0,pts.map(function(p){return p[1];})),y1=Math.max.apply(0,pts.map(function(p){return p[1];}));
+  var span=Math.max(x1-x0,y1-y0,10)*1.15, mx=(x0+x1)/2, my=(y0+y1)/2, k=280/span, X=function(x){return (150+(x-mx)*k).toFixed(1);}, Y=function(y){return (150-(y-my)*k).toFixed(1);};
+  var bar=[5,10,20,50,100,200].filter(function(b){return b*k<=120;}).pop()||5;
+  var h='<svg class="plot" viewBox="0 0 300 300"><text x="150" y="14" text-anchor="middle">N</text>';
+  if(L.ok) h+='<circle class="errc" cx="'+X(L.x)+'" cy="'+Y(L.y)+'" r="'+(L.err*k).toFixed(1)+'"/><circle class="est" cx="'+X(L.x)+'" cy="'+Y(L.y)+'" r="6"/>';
+  L.spots.forEach(function(p,i){h+='<circle class="spot" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="9"/><text class="num" x="'+X(p.x)+'" y="'+(+Y(p.y)+4)+'" text-anchor="middle">'+(i+1)+'</text>';});
+  if(L.you) h+='<path class="you" d="M'+X(L.you.x)+' '+(+Y(L.you.y)-8)+' l7 14 h-14 z"/>';
+  return h+'<line class="bar" x1="12" y1="288" x2="'+(12+bar*k).toFixed(1)+'" y2="288"/><text x="12" y="280">'+bar+' m</text></svg>'
+    +'<p class="sub">Numbers: your spots. Triangle: you. Dot and circle: the estimate and how far off it may be. North is up.</p>';
+}
+function renderLocate(){
+  var L=call("locateStatus"), d=call("detail",sheetMac), sh=$("sheet"); if(!L){ sh.innerHTML='<h2>Locate</h2><p class="sub">Not available here.</p><button class="btn" data-act="locback">Back</button>'; return; }
+  if(S.capture&&d&&d.flag==="W") call("rootFocus",sheetMac);
+  var gps=L.gps?(L.gps.age>6?"GPS: last position "+L.gps.age+" s old":"GPS: good to \u00b1"+L.gps.acc+" m"):"GPS: waiting for a position", n=L.spots.length;
+  var h='<h2>Locate</h2><p class="sub">'+esc(d&&!d.gone?d.label:"device")+' \u00b7 listening only</p>'
+    +'<div class="card"><div>Walk to 3 or more spots around it, well apart and not in a line. At each, stand still and tap Mark.</div>'
+    +'<p>'+gps+' \u00b7 signal '+(L.rssi==null||L.heard>20?'not heard':L.rssi+' dBm')+' \u00b7 '+n+' spot'+(n===1?'':'s')+'</p></div>';
+  if(L.note) h+='<div class="banner warnb">'+esc(L.note)+'</div>';
+  if(L.ok) h+='<div class="meter"><div class="big">'+(L.dist!=null?'About '+L.dist+' m<small style="display:block;margin-top:2px">'+esc(L.dir)+' of you</small>':'Estimate ready')+'</div><p>Could be off by about '+L.err+' m. An estimate from signal strength; walls and reflections shift it.</p></div>';
+  else if(n) h+='<div class="off">'+esc(L.why)+'</div>';
+  if(L.warn) h+='<div class="off">'+esc(L.warn)+'</div>';
+  h+=locatePlot(L)
+    +'<button class="btn go" data-act="locmark"'+(L.marking?' disabled':'')+'>'+(L.marking?'Measuring\u2026 stand still':'Mark this spot')+'</button>'
+    +(n?'<button class="btn" data-act="locundo">Remove last spot</button><button class="btn" data-act="locclear">Clear spots</button>':'')
+    +'<button class="btn" data-act="locback">Back to device</button><p class="sub">Your positions are used only on this screen and are not saved.</p>';
+  var y=sh.scrollTop; if(sh.dataset.h!==h){ sh.innerHTML=h; sh.dataset.h=h; } sh.scrollTop=y;
+}
+/* ---------- active tools (only while Active mode is on) ---------- */
+var jobKind="";
+var WARN='<div class="banner warnb"><b>Detectable.</b> Your phone transmits; the device and anyone monitoring nearby can notice.</div>';
+function activeHtml(d){
+  if(d.flag==="W"&&d.client) return S.range?'<div class="off">Distance (RTT) works on access points only. Use the signal meter.</div>':"";
+  if(d.flag==="W"&&!d.rtt) return "";
+  if(d.flag==="W"&&S.demo) return '<div class="off">Measure distance talks to a real access point, so it is not available with demo data.</div>';
+  if(d.flag==="W") return S.range?'<h3>Active tools · talk to this access point</h3><button class="btn warn" data-job="range">Measure distance (ACTIVE)</button>'
+    :'<div class="off">Offers distance measurement: switch on Active mode and Wi-Fi distance under More.</div>';
+  if(S.demo) return '<div class="off">Ring, Read info and Probe connect to a real device, so they are not available with demo data.</div>';
+  if(d.classic) return S.active?'<h3>Active tools \u00b7 connect to this device</h3><button class="btn warn" data-job="sdp">Read services (ACTIVE)</button>'
+    :'<div class="off">Active mode is off. Read services connects to the device; switch Active mode on under More to use it.</div>';
+  if(!S.active) return '<div class="off">Active mode is off. '+(d.flag==="T"?"Ring and Read info connect":"Probe connects")+' to the device; switch Active mode on under More to use them.</div>';
+  if(d.flag==="T") return '<h3>Active tools · connect to this tag</h3><button class="btn warn" data-job="ring">Ring (ACTIVE)</button><button class="btn warn" data-job="info">Read info (ACTIVE)</button>';
+  return '<h3>Active tools · connect to this device</h3><button class="btn warn" data-job="probe">Probe (ACTIVE)</button>';
+}
+// Active mode was confirmed (with the detectability warning) when it was switched on, so a tap here runs straight away.
+function startJob(kind){ var d=call("detail",sheetMac); if(!d||d.gone) return; call("activeStart",kind,sheetMac,d.label); sheetKind="job"; setTimeout(renderJob,80); }
+function renderJob(){ var j=call("activeStatus"), sh=$("sheet"); if(!j) return;
+  var title={ring:"Ring",info:"Tag info",probe:"Probe",range:"Distance",sdp:"Services"}[j.kind]||"Active tool";
+  var h='<h2>'+title+'</h2><p class="sub">'+esc(j.label)+' · <span style="font-family:var(--mono)">'+esc(j.mac)+'</span></p>';
+  if(!j.done) h+='<div class="card"><div class="spin"></div><p style="text-align:center">'+esc(j.phase||"Working...")+'</p></div>';
+  else h+='<div class="banner '+(j.ok?'good':'note')+'">'+(j.ok?(j.kind==="ring"?"Sent":"Done"):"Did not work")+'</div>';
+  if(j.lines&&j.lines.length) h+='<div class="card">'+j.lines.map(function(l){return '<div class="kv"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>';}).join("")+'</div>';
+  if(j.done&&j.message) h+='<p class="sub">'+esc(j.message)+'</p>';
+  if(j.done) h+='<button class="btn" data-act="close">Close</button>';
+  sh.innerHTML=h; }
+/* ---------- external adapter (rooted phones) ---------- */
+var capPend={};
+function renderAdapters(){ var r=call("rootStatus"), sh=$("sheet"); if(!r) return;
+  var h='<h2>Choose Wi-Fi radios</h2>';
+  if(r.scanning||!r.scanned) h+='<p class="sub">Asking for root and looking for adapters. Approve the request from your root manager if it appears.</p><div class="card"><div class="spin"></div></div>';
+  else if(!r.rooted) h+='<p class="sub">'+esc(r.error||"Root is not available on this phone.")+'</p>';
+  else { var ok=r.adapters.filter(function(a){return a.usb||a.builtin;}), nd=r.nodriver||[];
+    h+='<p class="sub">'+(ok.length?'Tap to start or stop. This phone\u2019s own Wi-Fi goes off while it listens.':'No usable radio found. Plug in a USB Wi-Fi adapter whose driver is loaded, then look again.')+'</p>';
+    r.adapters.forEach(function(a){ var use=a.usb||a.builtin; var pend=capPend[a.name]&&Date.now()-capPend[a.name]<8000, sel=use&&(a.on||pend); h+='<button class="row'+(sel?' sel':'')+'" '+(use?'data-adapter="'+esc(a.name)+'" data-on="'+(a.on?1:0)+'"':'disabled style="opacity:.45"')+'><div class="badge W usb">'+(a.usb?'EXT':a.builtin?'INT':'\u2014')+'</div><div class="who"><b>'+esc(a.usb?(a.product||a.name):'This phone\u2019s Wi-Fi')+'</b><span>'+esc(a.name)+' \u00b7 driver '+esc(a.driver||"?")+(a.on?' \u00b7 <b>listening, tap to stop</b>':pend?' \u00b7 <b>starting\u2026</b>':a.usb?' \u00b7 external':a.builtin?' \u00b7 Wi-Fi goes off while listening':' \u00b7 built in, no listen-only mode')+'</span></div></button>'; });
+    nd.forEach(function(a){ h+='<div class="row" style="opacity:.6"><div class="badge W usb">EXT</div><div class="who"><b>'+esc(a.product)+'</b><span>Plugged in, but this phone\u2019s kernel has no driver for it (needs '+esc(a.driver)+')'+(a.file?'. A driver file was found: '+esc(a.file):'')+'</span></div></div>'; });
+    if(nd.some(function(a){return a.file;})) h+='<button class="btn" data-act="capload">Load the driver file</button>';
+    if(r.driverNote) h+='<div class="banner note">'+esc(r.driverNote)+'</div>';
+    if(r.error) h+='<div class="banner note">'+esc(r.error)+'</div>'; }
+  if(!r.scanning) h+='<button class="btn" data-act="caprescan">Look again</button>';
+  sh.innerHTML=h+'<button class="btn" data-act="close">Close</button>'; }
+function openLabels(){ openSheet("labels");
+  $("sheet").innerHTML='<h2>Label this snapshot</h2><p class="sub">Where was it taken? The report shows the label next to each snapshot.</p><div class="labels">'
+    +S.labels.map(function(l){return '<button data-label="'+esc(l)+'">'+esc(l)+'</button>';}).join("")+'</div><button class="btn go" data-label="">Save without a label</button>'; }
+function confirmSheet(title,text,yes,act,warn){ openSheet("confirm");
+  $("sheet").innerHTML='<h2>'+esc(title)+'</h2><p class="sub">'+esc(text)+'</p>'+(warn?WARN:'')+'<button class="btn danger" data-act="'+act+'">'+esc(yes)+'</button><button class="btn" data-act="close">Cancel</button>'; }
+
+/* ---------- actions ---------- */
+function doCompare(){ var r=call("compare"); if(!r) return; if(!r.ok){toast(r.error);return;} report=r; tab="report"; tick(); }
+function act(a,t){
+  if(a==="start") call("setScan",true);
+  else if(a==="demotoggle"){ report=null; call("setDemo",!S.demo); }
+  else if(a==="compare") return doCompare();
+  else if(a==="newsession") return confirmSheet("Start a new session?","The snapshots of this session stay saved on the phone, but Compare starts again from zero.","Start new session","newsession2");
+  else if(a==="newsession2"){ call("newSession"); report=null; closeSheet(); toast("New session started"); }
+  else if(a==="learn"){ var r=call("learnKnown"); if(r) toast("Learned "+r.learned+" devices"+(r.tagsSkipped?" · "+r.tagsSkipped+" tag"+(r.tagsSkipped>1?"s":"")+" left out":"")); }
+  else if(a==="hide") call("setHideKnown",!S.hideKnown);
+  else if(a==="saveloc") call("setSaveLoc",!S.saveLoc);
+  else if(a==="cell"){ var off=call("cellOff")===true, how=call("setCell",off); toast(how==="switched"?"Cellular radio "+(off?"on":"off"):how==="settings"?"Switch airplane mode in Android's settings, then come back":"Could not open the setting");
+    setTimeout(function(){ if(sheetKind==="rec") openRec(recOpen); },3500); return; }
+  else if(a==="map"){ var ms=(S.snaps||[]).filter(function(x){return x.n===+t.dataset.n;})[0]; if(ms&&ms.loc&&call("openMap",ms.loc[0],ms.loc[1],"Snapshot #"+ms.n+(ms.label?" "+ms.label:""))===false) toast("No map app on this phone"); return; }
+  else if(a==="capchoose"){ if(!S.scanning){ toast("Start scanning first"); } else { call("rootScan"); openSheet("adapters"); renderAdapters(); return; } }
+  else if(a==="caprescan"){ call("rootScan"); return; }
+  else if(a==="capload"){ call("rootLoadDriver"); toast("Loading the driver"); setTimeout(renderAdapters,1500); return; }
+  else if(a==="classic"){ call("classicSearch"); toast("Searching for Classic devices \u00b7 about 12 s"); tab="radar"; }
+  else if(a==="capstop"){ call("rootStop"); toast("Wi-Fi radio released"); }
+  else if(a==="activetoggle"){ if(S.active){ call("setActive",false); toast("Active mode off \u00b7 listening only"); }
+    else if(S.demo) toast("Not available with demo data"); else return confirmSheet("Switch Active mode on?","Adds active tools to device screens and a Classic search under More. Each runs as soon as you tap it, with no further warning.","Switch Active mode on","active2",true); }
+  else if(a==="rangetoggle"){ if(S.range){ call("setRange",false); toast("Wi-Fi distance readout off"); }
+    else { call("setRange",true); toast("Wi-Fi distance readout on"); } }
+  else if(a==="active2"){ call("setActive",true); closeSheet(); }
+  else if(a==="clearknown") return confirmSheet("Clear the known-devices list?","Every device you learned or marked will show up again.","Clear known list","clearknown2");
+  else if(a==="clearknown2"){ call("clear","known"); closeSheet(); toast("Known-devices list cleared"); }
+  else if(a==="clearhist") return confirmSheet("Clear cross-session history?","Devices will be reported as new again, not as seen in earlier sessions.","Clear history","clearhist2");
+  else if(a==="clearhist2"){ call("clear","history"); closeSheet(); toast("History cleared"); }
+  else if(a==="clearsess") return confirmSheet("Delete earlier sessions?","Removes the snapshots and reports of "+S.oldSessions+" earlier session"+(S.oldSessions===1?"":"s")+" from this phone. The current session stays.","Delete them","clearsess2");
+  else if(a==="clearsess2"){ call("clear","sessions"); closeSheet(); toast("Earlier sessions deleted"); }
+  else if(a==="mark"){ call("markKnown",sheetMac); closeSheet(); toast("Marked as known"); }
+  else if(a==="share") call("share");
+  else if(a==="raw") showRaw=!showRaw;
+  else if(a==="close") closeSheet();
+  else if(a==="about"){ openSheet("about"); $("sheet").innerHTML='<div style="text-align:center;padding:8px 0 4px"><img src="eclectic-logo.png" alt="ECLECTIC DESIGNS" style="width:84px;height:84px;border-radius:14px"><h2 style="margin:12px 0 2px">SlipperyPickle</h2><p class="sub">'+esc(S.version)+' \u00b7 by ECLECTIC DESIGNS Inc.</p></div><button class="btn" data-act="site">Eclecticdesigns.ca</button><button class="btn" data-act="close">Close</button>'; return; }
+  else if(a==="site"){ call("openSite"); return; }
+  else if(a==="locate") return openLocate();
+  else if(a==="locmark"){ call("locateMark"); return setTimeout(renderLocate,80); }
+  else if(a==="locundo"){ call("locateUndo"); return renderLocate(); }
+  else if(a==="locclear"){ call("locateClear"); return renderLocate(); }
+  else if(a==="locback"){ call("locateStop"); sheetKind="detail"; return renderDetail(); }
+  setTimeout(function(){touching=false;tick();},60);
+}
+document.addEventListener("click",function(e){
+  var ad=e.target.closest("[data-adapter]"); if(ad){ if(ad.dataset.on==="1"){ delete capPend[ad.dataset.adapter]; call("rootStopOne",ad.dataset.adapter); toast("Stopping "+ad.dataset.adapter); } else { capPend[ad.dataset.adapter]=Date.now(); call("rootStart",ad.dataset.adapter); toast("Starting "+ad.dataset.adapter); renderAdapters(); } setTimeout(function(){tick();},700); return; }
+  var t=e.target.closest("[data-snapc],[data-rec],[data-rwf],[data-rfilter],[data-wf],[data-job],[data-act],[data-mac],[data-filter],[data-auto],[data-label],[data-tab]"); if(!t) return;
+  if(t.dataset.job) return startJob(t.dataset.job);
+  if(t.dataset.tab){ tab=t.dataset.tab; $("view").scrollTop=0; touching=false; tick(); }
+  else if(t.dataset.act) act(t.dataset.act,t);
+  else if(t.dataset.mac) openDetail(t.dataset.mac);
+  else if(t.dataset.rec!=null){ return openRec(+t.dataset.rec); }
+  else if(t.dataset.snapc){ recSnap=recSnap===+t.dataset.snapc?0:+t.dataset.snapc; return openRec(recOpen); }
+  else if(t.dataset.rwf){ rwfilter=t.dataset.rwf; touching=false; tick(); }
+  else if(t.dataset.rfilter){ rfilter=t.dataset.rfilter; touching=false; tick(); }
+  else if(t.dataset.wf){ wfilter=t.dataset.wf; touching=false; tick(); }
+  else if(t.dataset.filter){ filter=(t.dataset.filter===filter?"all":t.dataset.filter); touching=false; tick(); }
+  else if(t.dataset.auto!=null){ call("setAuto",+t.dataset.auto); touching=false; tick(); toast(+t.dataset.auto?"Auto snapshot every "+t.dataset.auto+" min":"Auto snapshot off"); }
+  else if(t.dataset.label!=null){ var r=call("snapshot",t.dataset.label); closeSheet(); if(r) toast("Snapshot #"+r.n+" saved · "+r.count+" devices · list cleared"); touching=false; tick(); }
+});
+$("scan").onclick=function(){ if(S.demo){toast("Demo data is on. Turn it off under More.");return;} call("setScan",!S.scanning); setTimeout(tick,500); };
+$("fab").onclick=function(){ if(!S.stats.dev&&!S.stats.known){toast("Nothing in view to snapshot yet");return;} openLabels(); };
+/* Volume keys on the device list: up = strongest signal first, down = A to Z. Elsewhere they stay volume keys. */
+function sortName(){ return sortBy==="name"?(sortRev?"Z to A":"A to Z"):(sortRev?"by signal, weakest first":"by signal, strongest first"); }
+window.spVol=function(up){ var by=up?"sig":"name"; sortRev=(by===sortBy)?!sortRev:false; sortBy=by; touching=false; lastHtml=""; tick(); toast("Sorted "+sortName()); };   // the same key again reverses the order
+document.addEventListener("input",function(e){ if(e.target.id!=="see") return; var v=+e.target.value; call("setSee",v); $("seev").textContent=v?v+"%":"Off"; });
+window.spBack=function(){ if(sheetKind){closeSheet();return true;} if(tab!=="radar"){tab="radar";tick();return true;} return false; };
+tick(); setInterval(function(){ if(!document.hidden) tick(); },1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+=== 0.10.0 ===
+PASS | 0.10.0 installed | 0.10.0
+PASS | short start text | Not scanning /  / Listens for nearby Bluetooth devices, tags and Wi-Fi. Sends nothing. /  / Start scanning
+PASS | ALFA listening
+PASS | title letters get the turning effect while scanning | 168 turning letters seen in 12 looks; transform now: matrix3d(-0.85197, 0, 0.52359, 0, 0, 1, 0, 0, -0.52359, 0, -0.85197, 0, 0, 0, 0, 1)
+PASS | no Wi-Fi switch until the Wi-Fi tile is chosen
+PASS | Wi-Fi switch appears with three choices and counts | ['all:All 157', 'dev:Devices 63', 'ap:Access points 94']
+PASS | Wi-Fi switch 'dev' shows only that kind | 64 rows, 0 of the wrong kind
+PASS | Wi-Fi switch 'ap' shows only that kind | 94 rows, 0 of the wrong kind
+PASS | Wi-Fi switch 'all' shows only that kind | 159 rows, 0 of the wrong kind
+PASS | switch goes away with the Wi-Fi tile
+NOTE | Wi-Fi devices: new lines | {'n': 65, 'Network access': 20, 'Stable fingerprint': 18, 'Fingerprint': 18, 'Type signature': 18, 'Signature matches': 3}
+NOTE | network access kinds | {'Has the password': 18, 'Sends unencrypted data': 1, 'Asked to join': 1}
+PASS | stable fingerprint shown wherever a fingerprint is | 18 of 18; e.g. FD6162439F313 / T75BF62179E3F
+PASS | network access shown for devices on an access point | Has the password: it sends encrypted data
+NOTE | signature matches / address patterns | 3 / 0: Older Android phone (tag pattern) (published list, to 2020) ; -
+NOTE | Bluetooth: new lines | {'n': 48, 'Apple device kind': 12, 'Likely OS': 24, 'State (2019 rule, may be out of date)': 4} || Apple device kind=iPhone, iPad or Watch x8; Likely OS=iOS x8; Likely OS=iOS/macOS x8; Apple device kind=Mac x4; Likely OS=macOS x4; Likely OS=Android(Sam) x3; State (2019 rule, may be out of date)=Screen locked x2; State (2019 rule, may be out of date)=Just woke or about to lock x1; State (2019 rule, may be out of date)=In use, Wi-Fi on x1; Likely OS=Android x1
+PASS | Apple devices split into iOS and macOS where flags allow
+NOTE | rows saying 'asked to join' | 0 
+PASS | snapshot: every record still has 16 fields | 208 records
+PASS | snapshot: Wi-Fi devices carry both fingerprints | 18 records, e.g. FBBCE664328F8+T37641C108434
+NOTE | snapshot OS values | {'': 170, 'iOS/macOS': 10, 'iOS': 8, 'tag': 10, 'Android(Sam)': 5, 'macOS': 4, 'Android': 1}
+PASS | Compare runs on the new records | 7 snapshots, 268 recurring
+PASS | Probe no longer lists an unset Appearance | Name=Nest device A; Manufacturer=?; Model=?; Firmware=?; Services=1800 1801 feaf
+PASS | no crash in the log | 0
+PASS | see-through is off by default | 0
+PASS | More has the See-through choices | ['0*', '25', '50', '75']
+PASS | setting takes effect
+PASS | setting kept after a restart | 75
+NOTE | auto-snapshot chooser style | rgb(230, 237, 243) padding 3px

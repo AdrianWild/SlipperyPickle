@@ -1,0 +1,58 @@
+SlipperyPickle Android 0.14.0 - phone checks (1 January 2027)
+Snapshot locations, the map hand-off and the cellular radio switch. Positions were simulated (45.0, -75.0).
+The test phone has no SIM, so a live cellular connection dropping and returning was not observed.
+== 0.14.0: snapshot locations and map ==
+PASS | app is 0.14.0 | 0.14.0
+PASS | 'Save location with snapshots' is off by default
+PASS | snapshots taken before have no location | 12 snapshots
+PASS | scanning with the setting off asks Android for no position | 0 requests
+PASS | snapshot with the setting off saves no location
+PASS | More shows the setting
+PASS | setting switches on
+PASS | now a position is requested while scanning | 2 requests
+PASS | snapshot saves the position | [45.0, -75.0, 5]
+PASS | stored in the session's labels file | qa 0.14 here|92|45.000000,-75.000000,5
+FAIL | next snapshot saves the new position | [45.0, -75.0, 5]
+PASS | snapshot rows are tappable
+FAIL | tapping a snapshot shows where it was taken
+PASS | cellular switch sits above the map button
+PASS | a snapshot without a location says so
+FAIL | Open in map hands over to a map app
+PASS | switching the setting off stops position requests | 0 requests
+PASS | test GPS provider removed; the phone's real GPS is back
+PASS | no crash or freeze in the log | 0
+-- re-run of the three after fixing the test (position pushed continuously, right log line) and a 5 s GPS interval --
+PASS | two snapshots 100 m apart save two positions | [45.0, -75.0, 5] then [45.0009, -75.0, 8]
+PASS | tapping a snapshot shows where it was taken
+FAIL | Open in map hands over to the phone's map app | org.slipperypickle.android/.MainActivity} t87}
+PASS | test GPS provider removed; the phone's real GPS is back
+-- map button did nothing (page fault: the button's handler could not see which snapshot was tapped); fixed and re-run --
+PASS | Open in map hands over to the phone's map app | com.google.android.apps.maps/com.google.android.maps.MapsAct
+PASS | it was asked to show a geo: position
+PASS | back in the app with the device sheet still open
+
+== 0.14.0: cellular radio switch (no SIM in the phone) ==
+NOTE | before | airplane 0, wifi 1, bluetooth 1; devices in view 80
+PASS | reads cellular radio as on
+PASS | phone's Wi-Fi came back after switching the cellular radio off | reachable again after about 8 s
+PASS | cellular radio off: airplane mode on, Wi-Fi and Bluetooth back on | airplane 1, wifi 2, bluetooth 1
+PASS | app reads cellular radio as off
+PASS | scanning carried on through the switch | 138 devices in view, Bluetooth 8, Wi-Fi 130
+NOTE | new devices heard in the 20 s after | 11 (3 Bluetooth, 8 Wi-Fi)
+FAIL | cellular radio on again: airplane mode off, Wi-Fi and Bluetooth on | airplane 1, wifi 2, bluetooth 1
+FAIL | app reads cellular radio as on
+PASS | no crash or freeze in the log | 0
+-- switching back on failed in the scripted call above but worked when called directly; re-run through the real button --
+PASS | button reads 'Turn cellular radio off' | Turn cellular radio off
+FAIL | button switched the cellular radio off; Wi-Fi and Bluetooth on | airplane 0, wifi 1, bluetooth 1; phone reachable after about 9 s
+FAIL | button reads 'Turn cellular radio on' | Turn cellular radio off
+PASS | button switched the cellular radio on; Wi-Fi and Bluetooth on | airplane 0, wifi 1, bluetooth 1; phone reachable after about 9 s
+PASS | still scanning at the end | 171 devices in view
+-- the delayed taps above never ran (test fault); tapping the button directly --
+PASS | button reads 'Turn cellular radio off' | Turn cellular radio off
+PASS | button switched the cellular radio off; Wi-Fi and Bluetooth on | airplane 1, wifi 2, bluetooth 1; phone reachable after about 9 s
+PASS | button reads 'Turn cellular radio on' | Turn cellular radio on
+PASS | button switched the cellular radio on; Wi-Fi and Bluetooth on | airplane 0, wifi 1, bluetooth 1; phone reachable after about 9 s
+PASS | still scanning at the end | 176 devices in view
+
+Unit tests: 289 pass, 0 fail.

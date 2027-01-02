@@ -1,0 +1,26 @@
+=== 0.11.0 ===
+PASS | 0.11.0 installed | 0.11.0
+NOTE | scanning | True capture=
+PASS | ALFA listening
+NOTE | radios file | wlan1
+PASS | only S and P turn | ['0S', '8P']
+NOTE | sort note | Sorted A to Z · volume keys change it
+PASS | volume down sorts A to Z | 162 rows: (hidden networ … Wi-Fi device
+PASS | volume down again reverses | Sorted Z to A · volume keys change it
+PASS | volume up sorts strongest first | [-10, -30, -30, -32]
+PASS | volume up again gives weakest first | [-104, -103, -102, -102]
+PASS | phone volume untouched on the list
+PASS | See-through is a slider | ['0', '85', '0']
+PASS | slider sets the value | 37%
+PASS | slider back to Off
+PASS | Probe names the services (Nest device A) | Nest (feaf) || 1800 1801 feaf
+PASS | device screen keeps it
+PASS | Probe names the services (Nest device B) | Nest (feaf) || 1800 1801 feaf
+PASS | device screen keeps it
+PASS | Probe names the services (Bluetooth device) | Google (fef3), 1 unnamed (fcf1) || 1801 1800 fef3 fcf1
+PASS | device screen keeps it
+NOTE | after restart scanning | False
+PASS | Wi-Fi listening starts again by itself after an app restart | wlan1 (rtl88XXau) · 2018 frames
+PASS | Wi-Fi devices appear again | 49 devices
+PASS | no crash in the log | 0
+PASS | volume keys are normal on other tabs | on More, volume up moved the media volume 0 -> 1; on the list it stayed 0 (the first attempt read the wrong readout)
